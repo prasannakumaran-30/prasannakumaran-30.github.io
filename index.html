@@ -66,7 +66,7 @@ main{position:relative;width:100%;overflow-x:hidden}
 
 /* nav */
 .site-header{position:fixed;inset-inline:0;top:0;z-index:50;pointer-events:none}
-.site-header nav{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;padding:1.5rem var(--gutter)}
+.site-header nav{pointer-events:auto;background:linear-gradient(to bottom,rgba(8,8,10,.92) 45%,rgba(8,8,10,0));display:flex;align-items:center;justify-content:space-between;padding:1.5rem var(--gutter)}
 .logo{display:flex;align-items:center;gap:.75rem}
 .mono{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:9999px;border:1px solid var(--line-strong);font-weight:600;letter-spacing:-0.01em;font-size:.875rem;background:rgba(8,8,10,.4);backdrop-filter:blur(6px)}
 .logo .name{display:none;font-size:.8125rem;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
@@ -191,12 +191,20 @@ a.out:hover{color:var(--accent-2)}
 .email span{color:var(--accent)}
 .email:hover{transform:translateX(14px);color:var(--accent)}
 @media (min-width:640px){.email{gap:1rem;font-size:5rem;line-height:.95}.c-head{font-size:7.5rem;line-height:.9}}
-.fbar{margin-top:var(--section);border-top:1px solid var(--line);padding:3rem 0;display:grid;grid-template-columns:1fr;gap:2.5rem}
-@media (min-width:1024px){.fbar{grid-template-columns:repeat(12,1fr)}.fbar .r{text-align:right}}
-.social{display:flex;flex-direction:column;gap:.5rem}
-.social a{display:inline-flex;align-items:center;color:var(--muted);transition:color 300ms}
-.social a::before{content:"";height:1px;width:0;background:var(--accent);transition:width 340ms ease-out,margin 340ms ease-out}
-.social a:hover{color:var(--foreground)}.social a:hover::before{width:1.5rem;margin-right:.75rem}
+.fbar{margin-top:var(--section);border-top:1px solid var(--line);padding-top:2.5rem;overflow:hidden}
+.frow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem 2.5rem}
+.fmeta{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.fmeta span{white-space:nowrap}.fmeta .dot{width:.5rem;height:.5rem;border-radius:9999px;background:var(--accent)}
+.social{display:flex;flex-wrap:wrap;gap:.5rem}
+.social a{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 1.25rem;border:1px solid var(--line-strong);border-radius:9999px;font-weight:500;transition:border-color 300ms,color 300ms,background 300ms}
+.social a span{color:var(--accent);transition:transform 300ms var(--expo)}
+.social a:hover{border-color:var(--accent);color:var(--foreground)}
+.social a:hover span{transform:translate(2px,-2px)}
+.totop{font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted);min-height:2.75rem;display:inline-flex;align-items:center;gap:.5rem;transition:color 300ms}
+.totop span{color:var(--accent)}.totop:hover{color:var(--foreground)}
+.fsig{margin-top:3rem;font-family:var(--font-display);text-transform:uppercase;color:var(--accent);font-size:19.5rem;line-height:1;letter-spacing:-0.01em;text-align:center;white-space:nowrap;padding-bottom:1.5rem}
+.fcopy{border-top:1px solid var(--line);padding:1.5rem 0;font-size:.8125rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);text-align:center}
+@media (max-width:639px){.fmeta .dot{display:none}.fsig{font-size:5.2rem}.frow{flex-direction:column;align-items:flex-start}}
 
 @media (prefers-reduced-motion:reduce){
   #pre{display:none}
@@ -405,18 +413,19 @@ a.out:hover{color:var(--accent-2)}
     <p class="t-lead muted fade" style="margin-top:2rem;max-width:44ch">I'm looking for data science and AI internships in Bangalore — full-time until I graduate in May 2027, then full-time roles.</p>
     <a class="email" href="mailto:prasannakumaran30@gmail.com">prasannakumaran30@gmail.com <span aria-hidden="true">↗</span></a>
     <div class="fbar">
-      <div style="grid-column:span 6">
-        <p class="display t-h2">M Prasanna</p>
-        <p class="t-eyebrow muted" style="margin-top:1rem;text-transform:uppercase;letter-spacing:.22em">Bengaluru, India</p>
+      <div class="frow">
+        <p class="fmeta"><span>Bengaluru, India</span><span class="dot" aria-hidden="true"></span><span>Open to internships</span></p>
+        <nav aria-label="Social">
+          <ul class="social">
+            <li><a href="https://github.com/prasannakumaran-30" target="_blank" rel="noreferrer noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.linkedin.com/in/mprasanna30/" target="_blank" rel="noreferrer noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+            <li><a href="M_Prasanna_Resume.pdf" target="_blank" rel="noreferrer noopener">Resume <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </nav>
+        <a href="#top" class="totop">Back to top <span aria-hidden="true">↑</span></a>
       </div>
-      <nav aria-label="Social" style="grid-column:span 3">
-        <ul class="social">
-          <li><a href="https://github.com/prasannakumaran-30" target="_blank" rel="noreferrer noopener">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/mprasanna30/" target="_blank" rel="noreferrer noopener">LinkedIn</a></li>
-          <li><a href="M_Prasanna_Resume.pdf" target="_blank" rel="noreferrer noopener">Resume</a></li>
-        </ul>
-      </nav>
-      <p class="t-eyebrow muted r" style="grid-column:span 3;text-transform:uppercase;letter-spacing:.18em">© 2026 M Prasanna</p>
+      <p class="fsig" aria-hidden="true">Prasanna</p>
+      <p class="fcopy">© 2026 M Prasanna</p>
     </div>
   </footer>
 </main>
