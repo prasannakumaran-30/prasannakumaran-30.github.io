@@ -100,12 +100,12 @@ main{position:relative;width:100%;overflow-x:hidden}
 @media (min-width:640px){.portrait-wrap{width:48vw}}@media (min-width:1024px){.portrait-wrap{width:36vw}}
 .portrait-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:auto}
 .hero-fade{position:absolute;inset-inline:0;bottom:0;z-index:20;height:26vh;background:linear-gradient(to bottom,transparent,#08080a);pointer-events:none}
-.hero-name{position:absolute;inset-inline:0;bottom:0;z-index:25;transform:translateY(8%);display:flex;flex-direction:column;align-items:center;font-family:var(--font-display);text-transform:uppercase;line-height:.78;letter-spacing:-0.01em;color:var(--accent);font-size:6.4rem;font-weight:400}
+.hero-name{position:absolute;inset-inline:0;bottom:0;z-index:25;padding-bottom:.1em;display:flex;flex-direction:column;align-items:center;font-family:var(--font-display);text-transform:uppercase;line-height:.78;letter-spacing:-0.01em;color:var(--accent);font-size:6.4rem;font-weight:400}
 .hero-name .line{display:block;white-space:nowrap}
-.hero-name .m{padding-top:.14em;margin-top:-.14em;padding-bottom:.06em;margin-bottom:-.06em}
+.hero-name .m{padding-top:.14em;margin-top:-.14em;padding-bottom:.14em;margin-bottom:-.14em}
 .hero-name .initial{font-size:.32em;line-height:1;letter-spacing:.02em;margin-bottom:.12em;color:var(--foreground)}
 @media (min-width:640px){.hero-name{font-size:19.5rem}}
-@media (max-width:639px){.hero-fade{height:18vh}.hero-name{font-size:5.2rem;z-index:25;transform:translateY(4%)}.portrait-wrap{width:72vw;bottom:2.5rem}.scroll-cue{display:none}}
+@media (max-width:639px){.hero-fade{height:18vh}.hero-name{font-size:5.2rem;z-index:25;padding-bottom:.3em}.portrait-wrap{width:72vw;bottom:2.5rem}.scroll-cue{display:none}}
 .scroll-cue{position:absolute;z-index:30;bottom:2rem;left:var(--gutter);display:flex;align-items:center;gap:.75rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
 .scroll-cue::before{content:"";width:2.5rem;height:1px;background:var(--accent)}
 
