@@ -139,6 +139,11 @@ main{position:relative;width:100%;overflow-x:hidden}
 .liquid .veil{position:absolute;inset:0;background:radial-gradient(120% 120% at 50% 120%,color-mix(in srgb,#08080a 70%,transparent),transparent 60%);pointer-events:none}
 .liquid .glow{position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,color-mix(in srgb,var(--accent) 35%,transparent) 50%,transparent 70%);opacity:0;transition:opacity 340ms ease-out;pointer-events:none}
 .card:hover .glow{opacity:1}
+.liquid .vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--expo)}
+.card:hover .vid{transform:scale(1.03)}
+.vtag{position:absolute;left:1rem;top:1rem;padding:.4rem .8rem;border-radius:9999px;background:rgba(8,8,10,.75);backdrop-filter:blur(6px);font-size:.75rem;text-transform:uppercase;letter-spacing:.18em;color:var(--foreground)}
+.vtag::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:9999px;background:var(--accent);margin-right:.5rem;vertical-align:middle}
+
 .card-row{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1.25rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem}
 .card h3{font-size:1.75rem;line-height:1.15;font-weight:600;letter-spacing:-0.01em;transition:color 400ms ease-out}
 .card:hover h3{color:var(--accent)}
@@ -304,17 +309,17 @@ a.out:hover{color:var(--accent-2)}
     <ul class="projects">
       <li class="fade" style="--y:60px;--d:620ms">
         <article class="card">
-          <div class="liquid" data-liquid="28"><div class="ph"></div><div class="art"><span class="tag">ISL → ಕನ್ನಡ</span><span class="big">94.7<em>%</em></span></div><div class="veil"></div><div class="glow"></div></div>
+          <div class="liquid"><div class="ph"></div><video class="vid" src="media/isl.mp4" poster="media/isl.jpg" muted loop playsinline preload="metadata" aria-label="Demo film of ISL-Kan: the app tracks hand landmarks, recognises the signs I, want, drink, water, and speaks the Kannada sentence"></video><span class="vtag">Demo · ISL-Kan</span><div class="glow"></div></div>
           <div class="card-row">
             <div><h3>Sign Language → Kannada</h3><p>A live translator that reads 42 Indian Sign Language signs plus fingerspelled A–Z and 0–9 from a webcam, and turns them into Kannada sentences with an LLM.</p></div>
-            <div class="meta"><p class="yr">2026</p><p class="out">Paper under review</p></div>
+            <div class="meta"><p class="yr">2026</p><p class="out">Paper under review</p><br><a class="out" href="https://github.com/prasannakumaran-30/ISL-Kan-Translate" target="_blank" rel="noreferrer noopener">Code ↗</a></div>
           </div>
           <p class="cat">Computer Vision · Final-year project</p>
         </article>
       </li>
       <li class="fade" style="--y:60px;--d:620ms;--delay:120ms">
         <article class="card">
-          <div class="liquid" data-liquid="28"><div class="ph"></div><div class="art"><span class="tag">Credit risk · ROC-AUC</span><span class="big">0.77<em>4</em></span></div><div class="veil"></div><div class="glow"></div></div>
+          <div class="liquid"><div class="ph"></div><video class="vid" src="media/creditlens.mp4" poster="media/creditlens.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording of the CreditLens app: landing page, risk demo, calibration, fairness and drift"></video><span class="vtag">Demo · CreditLens</span><div class="glow"></div></div>
           <div class="card-row">
             <div><h3>CreditLens</h3><p>Predicts default risk for borrowers with little credit history, explains every decision with SHAP and plain-English reasons, and audits itself for gender bias — cutting the fairness gap from 5.6 to 1.2 points. Trained on 307,511 real applicants.</p></div>
             <div class="meta"><p class="yr">2026</p><a class="out" href="https://github.com/prasannakumaran-30/creditlens" target="_blank" rel="noreferrer noopener">Code ↗</a></div>
@@ -324,7 +329,7 @@ a.out:hover{color:var(--accent-2)}
       </li>
       <li class="fade" style="--y:60px;--d:620ms">
         <article class="card">
-          <div class="liquid" data-liquid="28"><div class="ph"></div><div class="art"><span class="tag">Receipt totals · SROIE</span><span class="big">61.4<em>%</em></span></div><div class="veil"></div><div class="glow"></div></div>
+          <div class="liquid"><div class="ph"></div><video class="vid" src="media/receipt.mp4" poster="media/receipt.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording of the Smart Receipt Scanner: reading a receipt total, scanning, the spending ledger and benchmark results"></video><span class="vtag">Demo · Receipt Scanner</span><div class="glow"></div></div>
           <div class="card-row">
             <div><h3>Smart Receipt Scanner</h3><p>Snap a receipt and it reads it with OCR, finds the real total, sorts the expense and charts your spending. Measured on 625 real receipt photos: 61.4% exact totals, up from 13.4% for a simple regex.</p></div>
             <div class="meta"><p class="yr">2025</p><a class="out" href="https://github.com/prasannakumaran-30/smart-receipt-scanner" target="_blank" rel="noreferrer noopener">Code ↗</a></div>
@@ -544,6 +549,11 @@ function liquid(el,maxScale){
 document.querySelectorAll("[data-liquid]").forEach(el=>liquid(el,+el.dataset.liquid));
 const portrait=document.getElementById("portrait");
 liquid(portrait.parentElement,30);
+
+
+/* demo videos: play only while on screen */
+const vids=[...document.querySelectorAll("video.vid")];
+if(!reduce){const iov=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.25});vids.forEach(v=>iov.observe(v));}
 
 /* research selector with word-by-word replay */
 const items=[
