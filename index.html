@@ -54,9 +54,9 @@ main{position:relative;width:100%;overflow-x:hidden}
 .fade.on{opacity:1;transform:none}
 
 /* preloader */
-#pre{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.75rem;padding:var(--gutter);transition:transform 650ms cubic-bezier(0.22,1,0.36,1)}
+#pre{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.75rem;padding:var(--gutter);transition:transform 550ms cubic-bezier(0.22,1,0.36,1)}
 #pre::before{content:"";position:absolute;inset:0;z-index:-10;background:var(--background)}
-#pre .lbl{transition:opacity 300ms ease-out}
+#pre .lbl{transition:opacity 200ms ease-out}
 #pre.out .lbl{opacity:0}
 #pre.gone{transform:translateY(-100%);pointer-events:none}
 #pre .brand{font-family:var(--font-display);font-size:1.75rem;text-transform:uppercase;line-height:1;letter-spacing:-0.01em}
@@ -494,12 +494,12 @@ if(reduce){pre.remove();revealHero(0);}
 else{
   lenis&&lenis.stop();window.scrollTo(0,0);
   const t0=performance.now();
-  (function tick(now){const p=Math.min(1,(now-t0)/2000);pct.textContent=Math.round(p*100);
+  (function tick(now){const p=Math.min(1,(now-t0)/700);pct.textContent=Math.round(p*100);
     if(p<1)requestAnimationFrame(tick);
     else{pre.classList.add("out");setTimeout(()=>{pre.classList.add("gone");
-      pre.addEventListener("transitionend",()=>{pre.setAttribute("aria-hidden","true");lenis&&lenis.start();},{once:true});},500);}
+      pre.addEventListener("transitionend",()=>{pre.setAttribute("aria-hidden","true");lenis&&lenis.start();},{once:true});},250);}
   })(t0);
-  revealHero(2500);
+  revealHero(1150);
 }
 
 /* staggered in-view reveals */
